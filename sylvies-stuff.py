@@ -3,9 +3,9 @@ from manim import *
 
 class DefaultTemplate(Scene):
     def construct(self):
-        self.definitions()
-        self.clear()
-        self.wait(1)
+        # self.definitions()
+        # self.clear()
+        # self.wait(1)
         self.stochastic_process()
 
 
@@ -64,10 +64,15 @@ class DefaultTemplate(Scene):
         self.wait(wait_time)
         g = VGroup(
             Tex(r'time $t$', font_size=2*font_size).move_to([2, -1.75, 0]),
+            Arrow(start=[2, -1.5, 0], end=[1.1, -0.3, 0], buff=0.1, color=BLUE),
             Tex(r'state at time $t$', font_size=2*font_size).move_to([2.25, 1.5, 0]),
+            Arrow(start=[2.25, 1.25,0], end=[0.9, 0.3, 0], buff=0.1, color=BLUE),
             Tex(r'state $i$', font_size=2*font_size).move_to([4.5, 0.5, 0]), 
+            Arrow(start=[3.75, 0.5, 0], end=[2, 0, 0], buff=0.1, color=BLUE),
             Tex(r'state at time $t + 1$', font_size=2*font_size).move_to([-4, -1.5, 0]), 
+            Arrow(start=[-2, -1.25, 0], end=[-1.5, -0.3, 0], buff=0.1, color=BLUE),
             Tex(r'state $j$', font_size=2*font_size).move_to([-0.5, -3, 0]),
+            Arrow(start=[-0.5,-2.75,0], end=[-0.2,-0.2,0], buff=0.1, color=YELLOW),
             Text("This probability is called the \n \"Transition Probability\"",color=BLUE,  font_size=1.25*font_size).move_to([-4, 1.75, 0])
         )
 
@@ -82,7 +87,18 @@ class DefaultTemplate(Scene):
         self.play(Write(g[4]))
         self.wait(wait_time)
         self.play(Write(g[5]))
+<<<<<<< HEAD
         self.wait(2)
+=======
+        self.wait(wait_time)
+        self.play(Write(g[6]))
+        self.wait(wait_time)
+        self.play(Write(g[7]))
+        self.wait(wait_time)
+        self.play(Write(g[8]))
+        self.wait(wait_time)
+        self.play(Write(g[9]))
+>>>>>>> 9f77531 (arrow updates)
         
 
 
