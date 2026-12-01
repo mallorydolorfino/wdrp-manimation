@@ -3,15 +3,15 @@ from manim import *
 
 class DefaultTemplate(Scene):
     def construct(self):
-        # self.definitions()
-        # self.clear()
-        # self.wait(1)
+        self.definitions()
+        self.clear()
+        self.wait(1)
         self.stochastic_process()
 
 
     def definitions(self):
         font_size = 25
-        wait_time = 2
+        wait_time = 0.1
         text = Text("Definitions", font_size=60).to_edge(UP)
         self.play(Write(text))
 
@@ -72,7 +72,7 @@ class DefaultTemplate(Scene):
             Tex(r'state at time $t + 1$', font_size=2*font_size).move_to([-4, -1.5, 0]), 
             Arrow(start=[-2, -1.25, 0], end=[-1.5, -0.3, 0], buff=0.1, color=BLUE),
             Tex(r'state $j$', font_size=2*font_size).move_to([-0.5, -3, 0]),
-            Arrow(start=[-0.5,-2.75,0], end=[-0.2,-0.2,0], buff=0.1, color=YELLOW),
+            Arrow(start=[-0.5,-2.75,0], end=[0,-0.2,0], buff=0.1, color=BLUE),
             Text("This probability is called the \n \"Transition Probability\"",color=BLUE,  font_size=1.25*font_size).move_to([-4, 1.75, 0])
         )
 
