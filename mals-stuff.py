@@ -1,13 +1,115 @@
 import manim
 from manim import *
 
-class markovpicture(Scene):
+class markovvideo(Scene):
     def construct(self):
-        markov = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\markovdrawing3.svg", fill_opacity=0)
-        markov.set_color(PURPLE)
+        self.history()
+        self.wait(1)
+        self.clear()
+        self.wait(1)
+        self.stochastic_process()
+        self.wait(1)
+        self.clear()
+        self.wait(1)
+        self.threeexamples()       
+        self.wait(4)
+
+    def history(self):
+        markov = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\markovdrawing4.svg")
+        markov.set_stroke(PURPLE, width=2)
+        markov.set_fill(PURPLE, opacity=0)
         markov.set_width(4)
-        self.play(Write(markov, run_time=10))
+        thoughtbubble = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\thoughtbubble.svg")
+        thoughtbubble.set_stroke(WHITE)
+        thoughtbubble.set_fill(WHITE, opacity=1)
+        thoughtbubble.set_width(4)
+        thoughtbubble.rotate(-PI/16)
+        thoughtbubble.next_to(markov.get_center()+[0.61,2.11,0])
+        group = VGroup(markov, thoughtbubble)
+        self.play(Write(markov, run_time=4))
+        self.play(FadeIn(thoughtbubble))
         self.wait(2)
+        t0 = MathTable([["7788","12212","1365","5788"]],
+            col_labels=[Text("V", weight=BOLD), Text("C", weight=BOLD),
+                Text("VV"), Text("CC")])
+        t0.scale(0.75)
+        t0.shift(RIGHT*3)
+        self.play(group.animate.shift(LEFT*4))
+        self.add(t0)
+        self.wait(2)
+
+    def definitions(self):
+        font_size = 25
+        wait_time = 2
+        text = Text("Definitions", font_size=60).to_edge(UP)
+        self.play(Write(text))
+
+        g = VGroup(
+            Text("Event: ", font_size=font_size),
+            Text("Something that happens", font_size=font_size),
+
+            Text("State: ", font_size=font_size),
+            Text("The value of a variable at time t", font_size=font_size),
+
+            Text("State space: ", font_size=font_size),
+            Text("The set of all states", font_size=font_size),
+
+            Text("Probability: ", font_size=font_size),
+            Text("The best guess of whether the event occurs", font_size=font_size),
+
+            Text("Stochastic process: ", font_size=font_size),
+            Text("A random variable that changes over time", font_size=font_size),
+
+            BulletedList(r'$x_t$ is a random variable that depends on $t$', font_size=1.5*font_size)
+
+        )
+        g.arrange(direction=DOWN, buff=0.15, aligned_edge=LEFT).next_to(text, DOWN, buff=1).to_edge(LEFT, buff=1)
+        self.play(Write(g[0]))
+        self.play(Write(g[1].next_to(g[0], RIGHT, buff=0.5)))
+        self.wait(wait_time)
+        self.play(Write(g[2]))
+        self.play(Write(g[3].next_to(g[2], RIGHT, buff=0.5)))
+        self.wait(wait_time)
+        self.play(Write(g[4]))
+        self.play(Write(g[5].next_to(g[4], RIGHT, buff=0.5)))
+        self.wait(wait_time)
+        self.play(Write(g[6]))
+        self.play(Write(g[7].next_to(g[6], RIGHT, buff=0.5)))
+        self.wait(wait_time)
+        self.play(Write(g[8]))
+        self.play(Write(g[9].next_to(g[8], RIGHT, buff=0.5)))
+
+        self.play(Write(g[10].shift(RIGHT * 0.5)))
+
+        self.wait(wait_time)
+
+    def stochastic_process(self):
+        font_size = 25
+        wait_time = 0.1
+        title = VGroup(
+            Text("A Markov Chain is a stochastic process", font_size=2*font_size),
+            Text("where the next state depends only the", font_size=2*font_size),
+            Text("current state", font_size=2*font_size)).arrange(DOWN, center=True) 
+        self.play(Write(title.move_to([0,0,0])))
+        self.play(title.animate.to_edge(UP))
+        self.wait(wait_time)
+        self.play(Write(Tex(r'$P(X_{t+1} = j | X_t = i)$', font_size=2*font_size).move_to([0, 0, 0])))
+        transprob = VGroup(
+            Text("This probability is called the", font_size=1.75*font_size),
+            Text("transition probability from state i to state j", font_size=1.75*font_size, 
+                 t2c={"transition probability": PURPLE, "from state i to state j": WHITE})
+        ).arrange(DOWN, center=True)
+        transprob.move_to([0,-2,0])
+        self.play(Write(transprob))
+
+    def threeexamples(self):
+        title = Text("Three Examples", font_size = 50, color=WHITE)
+        title.to_edge(UP)
+        self.play(Write(title))
+        blist = BulletedList("Weather Prediction", "Text Generation", "Epidemiology", 
+                    height=5, width=5, buff=1.7, dot_scale_factor=2,)
+        blist.move_to([-3.5,-0.1,0])
+        self.play(Write(blist))
 
 class mcgraph(Scene):
     def construct(self):

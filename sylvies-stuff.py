@@ -12,7 +12,7 @@ class DefaultTemplate(Scene):
     def definitions(self):
         font_size = 25
         wait_time = 2
-        text = Text("Definitions", font_size=60).arrange(direction=RIGHT).to_edge(UP)
+        text = Text("Definitions", font_size=60).to_edge(UP)
         self.play(Write(text))
 
         g = VGroup(
@@ -82,6 +82,7 @@ class DefaultTemplate(Scene):
         self.play(Write(g[4]))
         self.wait(wait_time)
         self.play(Write(g[5]))
+        self.wait(2)
         
 
 
