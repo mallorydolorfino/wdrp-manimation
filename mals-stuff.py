@@ -1,4 +1,3 @@
-import manim
 from manim import *
 
 class markovvideo(Scene):
@@ -16,6 +15,10 @@ class markovvideo(Scene):
         self.clear()
         self.wait(1)        
         self.weather()    
+        self.wait(1)
+        self.clear()
+        self.wait(1)
+        self.textgen()
         self.wait(4)
 
     def history(self):
@@ -240,6 +243,14 @@ class markovvideo(Scene):
         tfin.scale(0.5)
         tfin.move_to([2.8, 0, 0])    
 
+        tfin2 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["1223","1160","867"],
+            ["38","36","26"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD), Text("Percent visited", weight=BOLD)])
+        tfin2.scale(0.5)
+        tfin2.move_to([2.8, 0, 0])    
+
         self.play(matrix.animate.scale(0.75), matrix.animate.move_to([3,1,0]))
         self.play(Create(t0))
         self.wait(2)
@@ -282,6 +293,71 @@ class markovvideo(Scene):
                   g.edges[("S","C")].animate.set_color(PURPLE), Transform(t0, t450))
         self.wait(0.5)     
         self.play(FadeOut(matrix), t0.animate.move_to([2.8,0,0]), FadeTransform(t0, tfin))
+        self.play(Transform(tfin,tfin2))
+
+    def textgen(self):
+        title = Text("Text Generation", font_size = 50, color=WHITE)
+        title.to_edge(UP)
+        self.play(Write(title))
+
+        snippet1 = '''{"Text me": ["when", "when", 
+    "if", "later.", "if", "when",
+    "or", "before"], 
+"me when": ["you", "you", "you're"], 
+"when you": ["wake", "leave."], 
+"you wake": ["up."], 
+"wake up.": ["Text"], 
+"up. Text": ["me"], 
+"you leave.": ["Text"], 
+"leave. Text": ["me"], 
+"me if": ["she", "you"], 
+"if she": ["responds."], 
+"she responds.": ["Text"], 
+"responds. Text": ["me"], 
+"me later.": ["Text"]'''
+
+        snippet2 = '''"later. Text": ["me"], 
+"if you": ["need"], 
+"you need": ["anything."], 
+"need anything.": ["Text"], 
+"anything. Text": ["me"], 
+"when you're": ["home."], 
+"you're home.": ["Text"], 
+"home. Text": ["me"], 
+"me or": ["call"], 
+"or call": ["me."], 
+"call me.": ["Text"], 
+"me. Text": ["me"], 
+"me before": ["you"], 
+"before you": ["take"], 
+"you take": ["off."]}'''
+    
+        code_mobject1 = Code(
+            code_string=snippet1,
+            language="typescript",
+            background="rectangle",
+            formatter_style="dracula",
+        )
+        code_mobject1.move_to([-3,0,0]).scale(0.85)
+
+        code_mobject2 = Code(
+            code_string=snippet2,
+            language="typescript",
+            background="rectangle",
+            formatter_style="dracula",
+            line_numbers_from=16
+        )
+        code_mobject2.move_to([3.5,0,0]).scale(0.85)
+
+        self.play(Create(code_mobject1, run_time=2))
+        self.play(Create(code_mobject2, run_time=2))
+        self.wait(2)
+        self.play(FadeOut(code_mobject1), FadeOut(code_mobject2))
+        self.wait(0.5)
+        self.play(Write(Text("'Text me if you take off.'", font_size=50, color=PURPLE)))
+        print(Code.get_styles_list())
+
+
 
 class mcgraph(Scene):
     def construct(self):
