@@ -11,7 +11,11 @@ class markovvideo(Scene):
         self.wait(1)
         self.clear()
         self.wait(1)
-        self.threeexamples()       
+        self.threeexamples()   
+        self.wait(1)
+        self.clear()
+        self.wait(1)        
+        self.weather()    
         self.wait(4)
 
     def history(self):
@@ -93,14 +97,14 @@ class markovvideo(Scene):
         self.play(Write(title.move_to([0,0,0])))
         self.play(title.animate.to_edge(UP))
         self.wait(wait_time)
-        self.play(Write(Tex(r'$P(X_{t+1} = j | X_t = i)$', font_size=2*font_size).move_to([0, 0, 0])))
+        self.play(Write(Tex(r'$P(X_{t+1} = j | X_t = i)$', font_size=2*font_size).move_to([0, -0.3, 0])))
         transprob = VGroup(
             Text("This probability is called the", font_size=1.75*font_size),
             Text("transition probability from state i to state j", font_size=1.75*font_size, 
                  t2c={"transition probability": PURPLE, "from state i to state j": WHITE})
         ).arrange(DOWN, center=True)
         transprob.move_to([0,-2,0])
-        self.play(Write(transprob))
+        # self.play(Write(transprob))
 
     def threeexamples(self):
         title = Text("Three Examples", font_size = 50, color=WHITE)
@@ -110,6 +114,174 @@ class markovvideo(Scene):
                     height=5, width=5, buff=1.7, dot_scale_factor=2,)
         blist.move_to([-3.5,-0.1,0])
         self.play(Write(blist))
+
+    def weather(self):
+        title = Text("Weather Prediction", font_size = 50, color=WHITE)
+        title.to_edge(UP)
+        self.play(Write(title))
+        vertices = ["S", "C", "R"]
+        edges = [("S", "C"), ("C", "R"), ("R", "S")]
+        g = Graph(vertices, edges, labels=True, layout="circular",
+                vertex_config={"S": {"fill_color": PURPLE},
+                               "C": {"fill_color": PURPLE},
+                               "R": {"fill_color": PURPLE},},
+                  edge_config={("S", "C"): {"stroke_color": PURPLE},
+                               ("C", "R"): {"stroke_color": PURPLE},
+                               ("R", "S"): {"stroke_color": PURPLE}})
+        g.scale(0.75)      
+        sarc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(-PI/2).next_to(g.vertices["S"].get_center() + [-0.2,0,0])
+        sarc.z_index = -1
+
+        carc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(PI/4.5).next_to(g.vertices["C"].get_center() + [-1,0.35,0])
+        carc.z_index = -1
+
+        rarc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(-PI/4).next_to(g.vertices["R"].get_center() + [-1,-0.3,0])
+        rarc.z_index = -1
+
+        graphgroup = VGroup(
+            g, sarc, carc, rarc
+        )
+        self.play(Create(g), Create(sarc), Create(carc), Create(rarc))
+        self.play(graphgroup.animate.move_to([-3,0,0]))
+        matrix = MathTex(r"\bordermatrix{\text{ } & S & C & R \cr S & 0.6 & 0.3 & 0.1  \cr C & 0.2 & 0.4 & 0.4 \cr R & 0.3 & 0.4 & 0.3}")
+        matrix.move_to([3,0,0])    
+        self.play(Create(matrix))
+        self.wait(2)
+
+        t0 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["0","0","0"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t0.scale(0.6)
+        t0.move_to([2.8, -2, 0])
+
+        t1 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["0","0","1"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t1.scale(0.6)
+        t1.move_to([2.8, -2, 0])
+
+        t2 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["0","0","2"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t2.scale(0.6)
+        t2.move_to([2.8, -2, 0])
+
+        t3 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["0","1","2"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t3.scale(0.6)
+        t3.move_to([2.8, -2, 0])     
+
+        t4 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["0","1","3"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t4.scale(0.6)
+        t4.move_to([2.8, -2, 0])    
+
+        t5 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["0","1","4"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t5.scale(0.6)
+        t5.move_to([2.8, -2, 0]) 
+
+        t6 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["1","1","4"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t6.scale(0.6)
+        t6.move_to([2.8, -2, 0])     
+
+        t7 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["2","1","4"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t7.scale(0.6)
+        t7.move_to([2.8, -2, 0])          
+
+        t8 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["2","2","4"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t8.scale(0.6)
+        t8.move_to([2.8, -2, 0])    
+
+        t9 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["3","2","4"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t9.scale(0.6)
+        t9.move_to([2.8, -2, 0])    
+
+        t10 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["3","3","4"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t10.scale(0.6)
+        t10.move_to([2.8, -2, 0])    
+
+        t450 = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["169","162","119"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t450.scale(0.6)
+        t450.move_to([2.8, -2, 0])    
+
+        tfin = MathTable(
+            [[r"\text{S}", r"\text{C}", r"\text{R}"],
+            ["169","162","119"],
+            ["38","36","26"]],
+            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD), Text("Percent visited", weight=BOLD)])
+        tfin.scale(0.5)
+        tfin.move_to([2.8, 0, 0])    
+
+        self.play(matrix.animate.scale(0.75), matrix.animate.move_to([3,1,0]))
+        self.play(Create(t0))
+        self.wait(2)
+
+        self.play(g.vertices["R"][0].animate.set_color(RED), g.vertices["R"][1].animate.set_color(BLACK),
+                  Transform(t0,t1))
+        self.wait(0.5)
+        self.play(rarc.animate.set_color(RED), Transform(t0,t2))
+        self.wait(0.5)
+        self.play(g.vertices["R"][0].animate.set_color(PURPLE), g.vertices["R"][1].animate.set_color(BLACK), rarc.animate.set_color(PURPLE),
+                  g.edges[("C","R")].animate.set_color(RED), g.vertices["C"][0].animate.set_color(RED), g.vertices["C"][1].animate.set_color(BLACK),
+                  Transform(t0,t3))
+        self.play(g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
+                  g.edges[("C","R")].animate.set_color(RED), g.vertices["R"][0].animate.set_color(RED), g.vertices["R"][1].animate.set_color(BLACK),
+                  Transform(t0,t4))
+        self.wait(0.5)       
+        self.play(rarc.animate.set_color(RED), g.edges[("C","R")].animate.set_color(PURPLE),
+                  Transform(t0,t5))
+        self.wait(0.5)  
+        self.play(g.vertices["R"][0].animate.set_color(PURPLE), g.vertices["R"][1].animate.set_color(BLACK), rarc.animate.set_color(PURPLE),
+                  g.edges[("R","S")].animate.set_color(RED), g.vertices["S"][0].animate.set_color(RED), g.vertices["S"][1].animate.set_color(BLACK),
+                  Transform(t0,t6))
+        self.wait(0.5)      
+        self.play(sarc.animate.set_color(RED), g.edges[("R","S")].animate.set_color(PURPLE),
+                  Transform(t0,t7))
+        self.wait(0.5)              
+        self.play(g.vertices["S"][0].animate.set_color(PURPLE), g.vertices["S"][1].animate.set_color(BLACK), sarc.animate.set_color(PURPLE),
+                  g.edges[("S","C")].animate.set_color(RED), g.vertices["C"][0].animate.set_color(RED), g.vertices["C"][1].animate.set_color(BLACK),
+                  Transform(t0,t8))
+        self.wait(0.5)     
+        self.play(g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
+                  g.edges[("S","C")].animate.set_color(RED), g.vertices["S"][0].animate.set_color(RED), g.vertices["S"][1].animate.set_color(BLACK),
+                  Transform(t0,t9))
+        self.wait(0.5)   
+        self.play(g.vertices["S"][0].animate.set_color(PURPLE), g.vertices["S"][1].animate.set_color(BLACK),
+                  g.edges[("S","C")].animate.set_color(RED), g.vertices["C"][0].animate.set_color(RED), g.vertices["C"][1].animate.set_color(BLACK),
+                  Transform(t0,t10))
+        self.wait(0.5) 
+        self.play(g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
+                  g.edges[("S","C")].animate.set_color(PURPLE), Transform(t0, t450))
+        self.wait(0.5)     
+        self.play(FadeOut(matrix), t0.animate.move_to([2.8,0,0]), FadeTransform(t0, tfin))
 
 class mcgraph(Scene):
     def construct(self):
@@ -159,6 +331,14 @@ class mcgraph(Scene):
             row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
         t0.scale(0.5)
         t0.move_to([3.2, -1.1, 0])
+
+        t1 = MathTable(
+            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+            ["0","0","0","0"]],
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+        t1.scale(0.5)
+        t0.move_to([3.2, -1.1, 0])
+        
 
         t1 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
