@@ -350,37 +350,47 @@ Text me when you're home.
 Text me or call me. 
 Text me before you take off. '''
 
-        snippet1 = '''{"Text me": ["when", "when", 
-"if", "later.", "if", "when",
-"or", "before"], 
-"me when": ["you", "you", "you're"], 
-"when you": ["wake", "leave."], 
-"you wake": ["up."], 
-"wake up.": ["Text"], 
-"up. Text": ["me"], 
-"you leave.": ["Text"], 
-"leave. Text": ["me"], 
-"me if": ["she", "you"], 
-"if she": ["responds."], 
-"she responds.": ["Text"], 
-"responds. Text": ["me"], 
-"me later.": ["Text"]'''
+        snippet1 = '''{"I have": ["something", "nothing", "nothing", "soccer"], 
+"have something": ["at"], 
+"something at": ["1:30."], 
+"at 1:30.": ["I"], 
+"1:30. I": ["have"], 
+"have nothing": ["at", "to", "in"], 
+"nothing at": ["night."], 
+"at night.": ["I"], 
+"night. I": ["have"], 
+"nothing to": ["report"], 
+"to report": ["except"], 
+"report except": ["how"], 
+"except how": ["relaxed"], 
+"how relaxed": ["i've"], 
+"relaxed i've": ["been."], 
+"i've been.": ["I"], 
+"been. I": ["have"], 
+"have soccer": ["tonight"], 
+"soccer tonight": ["but"], 
+"tonight but": ["otherwise"],'''
 
-        snippet2 = '''"later. Text": ["me"], 
-"if you": ["need"], 
-"you need": ["anything."], 
-"need anything.": ["Text"], 
-"anything. Text": ["me"], 
-"when you're": ["home."], 
-"you're home.": ["Text"], 
-"home. Text": ["me"], 
-"me or": ["call"], 
-"or call": ["me."], 
-"call me.": ["Text"], 
-"me. Text": ["me"], 
-"me before": ["you"], 
-"before you": ["take"], 
-"you take": ["off."]}'''
+        snippet2 = '''"but otherwise": ["nothing."], 
+"otherwise nothing.": ["We"], 
+"nothing. We": ["have"], 
+"We have": ["nothing"], 
+"nothing in": ["common."], 
+"in common.": ["We"], 
+"common. We": ["need"], 
+"We need": ["to"], 
+"need to": ["get"], 
+"to get": ["a"],
+"get a": ["mic"], 
+"a mic": ["for"], 
+"mic for": ["artemis."], 
+"for artemis.": ["We"], 
+"artemis. We": ["get"], 
+"We get": ["pizza."], 
+"get pizza.": ["We"], 
+"pizza. We": ["can"], 
+"We can": ["do"], 
+"can do": ["there."]}'''
 
         code_mobject0 = Code(
             code_string=snippet0,
@@ -403,7 +413,7 @@ Text me before you take off. '''
             language="typescript",
             background="rectangle",
             formatter_style="dracula",
-            line_numbers_from=16
+            line_numbers_from=21
         )
         code_mobject2.move_to([3.5,0,0]).scale(0.85)
 
