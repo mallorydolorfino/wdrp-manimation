@@ -56,10 +56,11 @@ def generate_text(model, state_size, min_length):
             break
     return ' '.join(text)
 
-for i in range(1, 10000):
+for i in range(1, 100):
     # print(generate_text(build_model(text, 2), 2, 3))
-    if (generate_text(build_model(text, 2),2,3) not in text):
-        print(generate_text(build_model(text, 2),2,3))
+    new_text = generate_text(build_model(text, 2), 2, 3)
+    if (new_text not in text):
+        print(new_text)
 
 # print(generate_text(build_model(text, 2),2,3))
 # print(type(build_model(text, 2)))
