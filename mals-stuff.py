@@ -2,28 +2,28 @@ from manim import *
 
 class markovvideo(Scene):
     def construct(self):
-        self.history()
-        self.wait(1)
-        self.clear()
-        self.wait(1)
-        self.stochastic_process()
-        self.wait(1)
-        self.clear()
-        self.wait(1)
-        self.threeexamples()   
-        self.wait(1)
-        self.clear()
-        self.wait(1)        
-        self.weather()    
-        self.wait(1)
-        self.clear()
-        self.wait(1)
+        # self.history()
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        # self.stochastic_process()
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        # self.threeexamples()   
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)        
+        # self.weather()    
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
         self.textgen()
-        self.wait(1)
-        self.clear()
-        self.wait(1)
-        self.disease()
-        self.wait(4)
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        # self.disease()
+        # self.wait(4)
 
     def history(self):
         markov = SVGMobject(r"./media/images/markovdrawing4.svg")
@@ -331,9 +331,18 @@ class markovvideo(Scene):
         title.to_edge(UP)
         self.play(Write(title))
 
+        snippet0 = '''Text me when you wake up. 
+Text me when you leave. 
+Text me if she responds. 
+Text me later. 
+Text me if you need anything. 
+Text me when you're home.
+Text me or call me. 
+Text me before you take off. '''
+
         snippet1 = '''{"Text me": ["when", "when", 
-    "if", "later.", "if", "when",
-    "or", "before"], 
+"if", "later.", "if", "when",
+"or", "before"], 
 "me when": ["you", "you", "you're"], 
 "when you": ["wake", "leave."], 
 "you wake": ["up."], 
@@ -362,6 +371,14 @@ class markovvideo(Scene):
 "me before": ["you"], 
 "before you": ["take"], 
 "you take": ["off."]}'''
+
+        code_mobject0 = Code(
+            code_string=snippet0,
+            language="text",
+            background="rectangle",
+            formatter_style="vim"
+        )
+        code_mobject0.move_to([0,0,0]).scale(0.85)
     
         code_mobject1 = Code(
             code_string=snippet1,
@@ -380,6 +397,9 @@ class markovvideo(Scene):
         )
         code_mobject2.move_to([3.5,0,0]).scale(0.85)
 
+
+        self.play(Create(code_mobject0, run_time=2))
+        self.play(FadeOut(code_mobject0))
         self.play(Create(code_mobject1, run_time=2))
         self.play(Create(code_mobject2, run_time=2))
         self.wait(2)
