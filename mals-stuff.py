@@ -23,6 +23,10 @@ class markovvideo(Scene):
         self.clear()
         self.wait(1)
         self.disease()
+        self.wait(1)
+        self.clear()
+        self.wait(1)
+        self.outro()
         self.wait(4)
 
     def history(self):
@@ -498,11 +502,11 @@ class markovvideo(Scene):
         transprob3 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t+1,I_t-1)) = b I_t ")
         transprob4 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t+1,I_t)) = b(N-S_t-I_t)")
         transprob5 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t,I_t)) = 1-\beta I_t S_t/N - [\gamma I_t+b(N-S_t)]")
-        transprob1.move_to([2,1.25,0]).scale(0.65)
-        transprob2.next_to(transprob1, DOWN, MED_SMALL_BUFF).scale(0.65)
-        transprob3.next_to(transprob2, DOWN, MED_SMALL_BUFF).scale(0.65)
-        transprob4.next_to(transprob3, DOWN, MED_SMALL_BUFF).scale(0.65)
-        transprob5.next_to(transprob4, DOWN, MED_SMALL_BUFF).scale(0.65)
+        transprob1.move_to([1.7,1.5,0]).scale(0.7)
+        transprob2.next_to(transprob1, DOWN, MED_LARGE_BUFF).scale(0.7)
+        transprob3.next_to(transprob2, DOWN, MED_LARGE_BUFF).scale(0.7)
+        transprob4.next_to(transprob3, DOWN, MED_LARGE_BUFF).scale(0.7)
+        transprob5.next_to(transprob4, DOWN, MED_LARGE_BUFF).scale(0.7)
 
         self.play(FadeIn(transprob1))
         self.wait(1)
@@ -513,6 +517,35 @@ class markovvideo(Scene):
         self.play(FadeIn(transprob4))
         self.wait(1)
         self.play(FadeIn(transprob5))
+        self.play(FadeOut(transprob1), FadeOut(transprob2), FadeOut(transprob3),
+            FadeOut(transprob4), FadeOut(transprob5))
+
+        longterm = MathTex(r"t \to \infty")
+        behavior1 = MathTex(r"S_t \to N")
+        behavior2 = MathTex(r"R_t \to 0")
+
+        longterm.move_to([1.6,0.8,0])
+        behavior1.next_to(longterm, DOWN, MED_LARGE_BUFF)
+        behavior2.next_to(behavior1, DOWN, MED_LARGE_BUFF)
+
+        self.play(FadeIn(longterm))
+        self.play(FadeIn(behavior1), FadeIn(behavior2))
+
+    def outro(self):
+        title = Text("Sources", font_size = 50, color=WHITE)
+        title.to_edge(UP)
+        self.play(Write(title))
+        blist = BulletedList(r"https://healeycodes.com/generating-text-with-markov-chains", 
+                             r"Mathematical Epidemiology, Brauer, van den Driessche, Wu",
+                             r"https://www.americanscientist.org/article/first-links-in-the-markov-chain",
+                             r"https://www.ifa.com/articles/poem\_that\_became\_framework\_andrey\_markov\_ep18", 
+                    height=4.7, width=5, buff=.7, dot_scale_factor=2, font_size=50)
+        blist.move_to([-1.3,-0.2,0])
+        blist.scale(2)
+        self.play(Write(blist))
+
+
+
 
 # class mcgraph(Scene):
     # def construct(self):
