@@ -341,14 +341,14 @@ class markovvideo(Scene):
         title.to_edge(UP)
         self.play(Write(title))
 
-        snippet0 = '''Text me when you wake up. 
-Text me when you leave. 
-Text me if she responds. 
-Text me later. 
-Text me if you need anything. 
-Text me when you're home.
-Text me or call me. 
-Text me before you take off. '''
+        snippet0 = '''I have something at 1:30
+I have nothing at night
+I have nothing to report except how relaxed I've been
+I have soccer tonight but otherwise nothing
+We have nothing in common
+We need to get a mic for Artemis
+We get pizza
+We can do there'''
 
         snippet1 = '''{"Text me": ["when", "when", 
 "if", "later.", "if", "when",
@@ -386,7 +386,7 @@ Text me before you take off. '''
             code_string=snippet0,
             language="text",
             background="rectangle",
-            formatter_style="vim"
+            formatter_style="dracula"
         )
         code_mobject0.move_to([0,0,0]).scale(0.85)
     
@@ -417,17 +417,19 @@ Text me before you take off. '''
         self.wait(0.5)
         print(Code.get_styles_list())
 
-        text1 = Text("'Text me if you take off'", font_size=35, color=PURPLE).move_to([0,0,0])
-        text2 = Text("'Text me if she responds'", font_size=35, color=PURPLE).move_to([4,0.8,0]).rotate(-PI/5)
-        text3 = Text("'Text me or call me'", font_size=35, color=PURPLE).move_to([-4,1,0]).rotate(PI/5)
-        text4 = Text("'Text me when you're home'", font_size=35, color=PURPLE).move_to([-4,-1,0]).rotate(-PI/5)
-        text5 = Text("'Text me if she responds'", font_size=35, color=PURPLE).move_to([4,-.8,0]).rotate(PI/5)
+        text1 = Text("'We have nothing at night'", font_size=35, color=PURPLE).move_to([-4,1.4,0]).rotate(PI/9)
+        text2 = Text("'I have nothing in common'", font_size=35, color=PURPLE).move_to([4,1.2,0]).rotate(-PI/9)
+        text3 = Text("'We have nothing to report except how relaxed I've been'", font_size=35, color=PURPLE).move_to([0,-0.3,0])
+        text4 = Text("'We get pizza'", font_size=35, color=PURPLE).move_to([-3.7,-2,0]).rotate(-PI/11)
+        text5 = Text("'We can do there'", font_size=35, color=PURPLE).move_to([4,-1.8,0]).rotate(PI/11)
 
-        text = VGroup(text1,text2,text3,text4,text5)
-
-        self.play(Write(text))
+        self.add(text1)
+        self.add(text2)
+        self.add(text3)
+        self.add(text4)
+        self.add(text5)
         self.wait(1)
-        self.play(FadeToColor(text1, RED))
+        self.play(FadeToColor(text1, RED), FadeToColor(text2, RED), FadeToColor(text3, RED))
 
     def disease(self):
         title = Text("Epidemiology (SIR Model)")
