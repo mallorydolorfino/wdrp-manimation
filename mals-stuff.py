@@ -45,8 +45,14 @@ class markovvideo(Scene):
                 Text("VV"), Text("CC")])
         t0.scale(0.75)
         t0.shift(RIGHT*3)
+        t1 = MathTable([["38.94\%","61.06\%","6.82\%","28.94\%"]],
+            col_labels=[Text("V", weight=BOLD), Text("C", weight=BOLD),
+                Text("VV"), Text("CC")])
+        t1.scale(0.75)
+        t1.shift(RIGHT*3)    
         self.play(group.animate.shift(LEFT*4))
         self.add(t0)
+        self.play(Transform(t0,t1))
         self.wait(2)
 
     def definitions(self):
@@ -415,28 +421,31 @@ class markovvideo(Scene):
         self.wait(1.5)
         self.play(FadeOut(squirrel), FadeOut(vaccine))
 
-        popsize = Tex(r"N = \text{population size}", font_size=50)
-        susceptiblenumber = Tex(r"S(t) = \text{ number of susceptible squirrels at time} t", font_size=50)
-        infectednumber = Tex(r"I(t) = \text{number of infected squirrels at time} t", font_size=50)
-        recoverednumber = Tex(r"R(t) = \text{number of recovered squirrels at time} t", font_size=50)
+        popsize = MathTex(r"N = \text{population size}", font_size=50)
+        susceptiblenumber = MathTex(r"S_t = \#\text{susceptible}", font_size=50)
+        infectednumber = MathTex(r"I_t = \#\text{infected}", font_size=50)
+        recoverednumber = MathTex(r"R_t = \#\text{recovered}", font_size=50)
 
         popsize.scale(1.2)
         susceptiblenumber.scale(1.2) 
         infectednumber.scale(1.2)
         recoverednumber.scale(1.2) 
 
+        box = Rectangle(width=3, height=4, color=PURPLE)
+        box.move_to([-5,-0.2,0])
+
         self.play(Write(popsize))        
         self.wait(1.5)
-        self.play(FadeOut(popsize))
+        self.play(FadeIn(box), popsize.animate.scale(0.5).move_to([-5,1.3,0]))
         self.play(Write(susceptiblenumber))
         self.wait(1.5)
-        self.play(FadeOut(susceptiblenumber))
+        self.play(susceptiblenumber.animate.scale(0.5).move_to([-5.04,0.3,0]))
         self.play(Write(infectednumber))
         self.wait(1.5)
-        self.play(FadeOut(infectednumber))
+        self.play(infectednumber.animate.scale(0.5).move_to([-5.25,-0.7,0]))
         self.play(Write(recoverednumber))
         self.wait(1.5)
-        self.play(FadeOut(recoverednumber))
+        self.play(recoverednumber.animate.scale(0.5).move_to([-5.102,-1.7,0]))
 
         grid = Axes(
             x_range=[0, 20, 1],  
@@ -447,7 +456,7 @@ class markovvideo(Scene):
             axis_config={"include_ticks": False},
         )
 
-        grid.move_to([0,-0.4,0])
+        grid.move_to([1,-0.2,0])
 
         y_label = grid.get_y_axis_label("I", edge=LEFT, direction=LEFT, buff=0.4)
         x_label = grid.get_x_axis_label("S")
@@ -465,184 +474,223 @@ class markovvideo(Scene):
         self.add(grid, grid_labels, lines)
         self.play(FadeIn(graph), FadeIn(hor_bound), FadeIn(ver_bound))
 
+        dot1 = Dot(point=grid @ (3, 4, 0), color=RED)
+        dot2 = Dot(point=grid @ (9, 3, 0), color=RED)
+        dot3 = Dot(point=grid @ (2, 10, 0), color=RED)
+        dot4 = Dot(point=grid @ (15, 0, 0), color=RED)
 
-class mcgraph(Scene):
-    def construct(self):
-        matrix = MathTex(r"\bordermatrix{\text{ } & H & M & F & C \cr H & 0.6 & 0.1 & 0.05 & 0.25 \cr M & 0.05 & 0.8 & 0.1 & 0.05 \cr F & 0.2 & 0.1 & 0.5 & 0.2 \cr C & 0.1 & 0.2 & 0.3 & 0.4}")
-        matrix.scale(0.75)
-        matrix.move_to([3.5,0,0])
+        self.play(FadeIn(dot1))
+        self.wait(1)
+        self.play(FadeOut(dot1))
+        self.play(FadeIn(dot2))
+        self.wait(1)
+        self.play(FadeOut(dot2))
+        self.play(FadeIn(dot3))
+        self.wait(1)
+        self.play(FadeOut(dot3))
+        self.play(FadeIn(dot4))
+        self.wait(1)
+        self.play(FadeOut(dot4))
+        self.play(FadeOut(graph), FadeOut(hor_bound), FadeOut(ver_bound), FadeOut(lines), FadeOut(grid_labels), FadeOut(grid.x_axis), FadeOut(grid.y_axis))
 
-        vertices = ["H", "M", "F", "C"]
-        edges = [("H", "M"), ("H", "F"), ("H", "C"),
-                    ("M", "F"), ("M", "C"), ("F", "C")]
-        g = Graph(vertices, edges, labels=True, layout="circular",
-                vertex_config={"H": {"fill_color": PURPLE},
-                               "M": {"fill_color": PURPLE},
-                               "F": {"fill_color": PURPLE},
-                               "C": {"fill_color": PURPLE},},
-                  edge_config={("H", "M"): {"stroke_color": PURPLE},
-                               ("H", "F"): {"stroke_color": PURPLE},
-                               ("H", "C"): {"stroke_color": PURPLE},
-                               ("M", "F"): {"stroke_color": PURPLE},
-                               ("M", "C"): {"stroke_color": PURPLE},
-                               ("F", "C"): {"stroke_color": PURPLE}})
-        g.scale(0.75)
-        g.next_to(matrix, LEFT, buff=2)
+        transprob1 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t-1,I_t+1)) = \beta I_t S_t/N")
+        transprob2 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t,I_t-1)) = \gamma I_t")
+        transprob3 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t+1,I_t-1)) = b I_t ")
+        transprob4 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t+1,I_t)) = b(N-S_t-I_t)")
+        transprob5 = MathTex(r"P((S_{t+1},I_{t+1}) = (S_t,I_t)) = 1-\beta I_t S_t/N - [\gamma I_t+b(N-S_t)]")
+        transprob1.move_to([2,1.25,0]).scale(0.65)
+        transprob2.next_to(transprob1, DOWN, MED_SMALL_BUFF).scale(0.65)
+        transprob3.next_to(transprob2, DOWN, MED_SMALL_BUFF).scale(0.65)
+        transprob4.next_to(transprob3, DOWN, MED_SMALL_BUFF).scale(0.65)
+        transprob5.next_to(transprob4, DOWN, MED_SMALL_BUFF).scale(0.65)
 
-        harc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(-PI/2).next_to(g.vertices["H"].get_center() + [-0.2,0,0])
-        harc.z_index = -1
+        self.play(FadeIn(transprob1))
+        self.wait(1)
+        self.play(FadeIn(transprob2))
+        self.wait(1)
+        self.play(FadeIn(transprob3))
+        self.wait(1)
+        self.play(FadeIn(transprob4))
+        self.wait(1)
+        self.play(FadeIn(transprob5))
 
-        marc = Ellipse(width=0.9, height=1, color=PURPLE).next_to(g.vertices["M"].get_center() + [-0.68,0.5,0])
-        marc.z_index = -1
+# class mcgraph(Scene):
+    # def construct(self):
+    #     matrix = MathTex(r"\bordermatrix{\text{ } & H & M & F & C \cr H & 0.6 & 0.1 & 0.05 & 0.25 \cr M & 0.05 & 0.8 & 0.1 & 0.05 \cr F & 0.2 & 0.1 & 0.5 & 0.2 \cr C & 0.1 & 0.2 & 0.3 & 0.4}")
+    #     matrix.scale(0.75)
+    #     matrix.move_to([3.5,0,0])
 
-        farc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(PI/2).next_to(g.vertices["F"].get_center() + [-1.2,0,0])
-        farc.z_index = -1
+    #     vertices = ["H", "M", "F", "C"]
+    #     edges = [("H", "M"), ("H", "F"), ("H", "C"),
+    #                 ("M", "F"), ("M", "C"), ("F", "C")]
+    #     g = Graph(vertices, edges, labels=True, layout="circular",
+    #             vertex_config={"H": {"fill_color": PURPLE},
+    #                            "M": {"fill_color": PURPLE},
+    #                            "F": {"fill_color": PURPLE},
+    #                            "C": {"fill_color": PURPLE},},
+    #               edge_config={("H", "M"): {"stroke_color": PURPLE},
+    #                            ("H", "F"): {"stroke_color": PURPLE},
+    #                            ("H", "C"): {"stroke_color": PURPLE},
+    #                            ("M", "F"): {"stroke_color": PURPLE},
+    #                            ("M", "C"): {"stroke_color": PURPLE},
+    #                            ("F", "C"): {"stroke_color": PURPLE}})
+    #     g.scale(0.75)
+    #     g.next_to(matrix, LEFT, buff=2)
 
-        carc = Ellipse(width=0.9, height=1, color=PURPLE).next_to(g.vertices["C"].get_center() + [-0.7,-0.4,0])
-        carc.z_index = -1
+    #     harc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(-PI/2).next_to(g.vertices["H"].get_center() + [-0.2,0,0])
+    #     harc.z_index = -1
 
-        squirrel = SVGMobject(r"./media/images/squirrel.svg")
-        squirrel.set_color(ORANGE)
-        squirrel.set_height(0.75)
-        squirrel.next_to(g.vertices["M"], LEFT, buff=0.05)
-        squirrel.z_index = 5
+    #     marc = Ellipse(width=0.9, height=1, color=PURPLE).next_to(g.vertices["M"].get_center() + [-0.68,0.5,0])
+    #     marc.z_index = -1
+
+    #     farc = Ellipse(width=0.9, height=1, color=PURPLE).rotate(PI/2).next_to(g.vertices["F"].get_center() + [-1.2,0,0])
+    #     farc.z_index = -1
+
+    #     carc = Ellipse(width=0.9, height=1, color=PURPLE).next_to(g.vertices["C"].get_center() + [-0.7,-0.4,0])
+    #     carc.z_index = -1
+
+    #     squirrel = SVGMobject(r"./media/images/squirrel.svg")
+    #     squirrel.set_color(ORANGE)
+    #     squirrel.set_height(0.75)
+    #     squirrel.next_to(g.vertices["M"], LEFT, buff=0.05)
+    #     squirrel.z_index = 5
         
 
-        t0 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["0","0","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t0.scale(0.5)
-        t0.move_to([3.2, -1.1, 0])
+    #     t0 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["0","0","0","0"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t0.scale(0.5)
+    #     t0.move_to([3.2, -1.1, 0])
 
-        t1 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["0","0","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t1.scale(0.5)
-        t0.move_to([3.2, -1.1, 0])
+    #     t1 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["0","0","0","0"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t1.scale(0.5)
+    #     t0.move_to([3.2, -1.1, 0])
         
 
-        t1 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["1","0","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t1.scale(0.5)
-        t1.move_to([3.2, -1.1, 0])
+    #     t1 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["1","0","0","0"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t1.scale(0.5)
+    #     t1.move_to([3.2, -1.1, 0])
 
-        t2 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["1","1","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t2.scale(0.5)
-        t2.move_to([3.2, -1.1, 0])
+    #     t2 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["1","1","0","0"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t2.scale(0.5)
+    #     t2.move_to([3.2, -1.1, 0])
 
-        t3 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["1","2","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t3.scale(0.5)
-        t3.move_to([3.2, -1.1, 0])
+    #     t3 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["1","2","0","0"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t3.scale(0.5)
+    #     t3.move_to([3.2, -1.1, 0])
 
-        t4 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["1","2","0","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t4.scale(0.5)
-        t4.move_to([3.2, -1.1, 0])
+    #     t4 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["1","2","0","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t4.scale(0.5)
+    #     t4.move_to([3.2, -1.1, 0])
 
-        t5 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["1","2","1","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t5.scale(0.5)
-        t5.move_to([3.2, -1.1, 0])
+    #     t5 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["1","2","1","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t5.scale(0.5)
+    #     t5.move_to([3.2, -1.1, 0])
 
-        t6 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["1","3","1","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t6.scale(0.5)
-        t6.move_to([3.2, -1.1, 0])
+    #     t6 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["1","3","1","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t6.scale(0.5)
+    #     t6.move_to([3.2, -1.1, 0])
 
-        t7 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["2","3","1","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t7.scale(0.5)
-        t7.move_to([3.2, -1.1, 0])
+    #     t7 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["2","3","1","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t7.scale(0.5)
+    #     t7.move_to([3.2, -1.1, 0])
 
-        t8 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["2","3","2","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t8.scale(0.5)
-        t8.move_to([3.2, -1.1, 0])
+    #     t8 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["2","3","2","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t8.scale(0.5)
+    #     t8.move_to([3.2, -1.1, 0])
 
-        t9 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["3","3","2","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t9.scale(0.5)
-        t9.move_to([3.2, -1.1, 0])
+    #     t9 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["3","3","2","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t9.scale(0.5)
+    #     t9.move_to([3.2, -1.1, 0])
 
-        t10 = MathTable(
-            [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
-            ["3","4","2","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
-        t10.scale(0.5)
-        t10.move_to([3.2, -1.1, 0])
+    #     t10 = MathTable(
+    #         [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
+    #         ["3","4","2","1"]],
+    #         row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
+    #     t10.scale(0.5)
+    #     t10.move_to([3.2, -1.1, 0])
 
-        self.play(Write(matrix), Create(g), Create(harc), Create(marc), Create(farc), Create(carc), Create(squirrel))
-        self.wait(1)
-        self.play(matrix.animate.scale(0.75).move_to([3.5,1.5,0]))
-        self.play(Create(t0))
-        self.wait(1)
-        self.play(g.vertices["M"][0].animate.set_color(WHITE), g.vertices["M"][1].animate.set_color(BLACK),
-                  Transform(t0,t1))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["F"], UP, buff=0.05), g.vertices["M"][0].animate.set_color(PURPLE), g.vertices["M"][1].animate.set_color(BLACK),
-                  g.edges[("M","F")].animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
-                  Transform(t0,t2))
-        self.wait(0.5)
-        self.play(g.vertices["F"][0].animate.set_color(PURPLE), g.vertices["F"][1].animate.set_color(BLACK),
-                  g.edges[("M","F")].animate.set_color(PURPLE),
-                  farc.animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
-                  Transform(t0,t3))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["H"], UP, buff=0.05), g.vertices["F"][0].animate.set_color(PURPLE), g.vertices["F"][1].animate.set_color(BLACK),
-                  farc.animate.set_color(PURPLE),
-                  g.edges[("H","F")].animate.set_color(WHITE), g.vertices["H"][0].animate.set_color(WHITE), g.vertices["H"][1].animate.set_color(BLACK),
-                  Transform(t0,t4))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["C"], UP, buff=0.05), g.vertices["H"][0].animate.set_color(PURPLE), g.vertices["H"][1].animate.set_color(BLACK),
-                  g.edges[("H","F")].animate.set_color(PURPLE),
-                  g.edges[("H","C")].animate.set_color(WHITE), g.vertices["C"][0].animate.set_color(WHITE), g.vertices["C"][1].animate.set_color(BLACK),
-                  Transform(t0,t5))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["F"], UP, buff=0.05), g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
-                  g.edges[("H","C")].animate.set_color(PURPLE),
-                  g.edges[("F","C")].animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
-                  Transform(t0,t6))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["M"], LEFT, buff=0.05), g.vertices["F"][0].animate.set_color(PURPLE), g.vertices["F"][1].animate.set_color(BLACK),
-                  g.edges[("F","C")].animate.set_color(PURPLE),
-                  g.edges[("M","F")].animate.set_color(WHITE), g.vertices["M"][0].animate.set_color(WHITE), g.vertices["M"][1].animate.set_color(BLACK),
-                  Transform(t0,t7))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["C"], UP, buff=0.05), g.vertices["M"][0].animate.set_color(PURPLE), g.vertices["M"][1].animate.set_color(BLACK),
-                  g.edges[("M","F")].animate.set_color(PURPLE),
-                  g.edges[("M","C")].animate.set_color(WHITE), g.vertices["C"][0].animate.set_color(WHITE), g.vertices["C"][1].animate.set_color(BLACK),
-                  Transform(t0,t8))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["M"], LEFT, buff=0.05), g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
-                  g.edges[("M","C")].animate.set_color(PURPLE),
-                  g.edges[("M","C")].animate.set_color(WHITE), g.vertices["M"][0].animate.set_color(WHITE), g.vertices["M"][1].animate.set_color(BLACK),
-                  Transform(t0,t9))
-        self.wait(0.5)
-        self.play(squirrel.animate.next_to(g.vertices["F"], UP, buff=0.05), g.vertices["M"][0].animate.set_color(PURPLE), g.vertices["M"][1].animate.set_color(BLACK),
-                  g.edges[("M","C")].animate.set_color(PURPLE),
-                  g.edges[("M","F")].animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
-                  Transform(t0,t10))
-        self.wait(2)
+    #     self.play(Write(matrix), Create(g), Create(harc), Create(marc), Create(farc), Create(carc), Create(squirrel))
+    #     self.wait(1)
+    #     self.play(matrix.animate.scale(0.75).move_to([3.5,1.5,0]))
+    #     self.play(Create(t0))
+    #     self.wait(1)
+    #     self.play(g.vertices["M"][0].animate.set_color(WHITE), g.vertices["M"][1].animate.set_color(BLACK),
+    #               Transform(t0,t1))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["F"], UP, buff=0.05), g.vertices["M"][0].animate.set_color(PURPLE), g.vertices["M"][1].animate.set_color(BLACK),
+    #               g.edges[("M","F")].animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               Transform(t0,t2))
+    #     self.wait(0.5)
+    #     self.play(g.vertices["F"][0].animate.set_color(PURPLE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               g.edges[("M","F")].animate.set_color(PURPLE),
+    #               farc.animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               Transform(t0,t3))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["H"], UP, buff=0.05), g.vertices["F"][0].animate.set_color(PURPLE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               farc.animate.set_color(PURPLE),
+    #               g.edges[("H","F")].animate.set_color(WHITE), g.vertices["H"][0].animate.set_color(WHITE), g.vertices["H"][1].animate.set_color(BLACK),
+    #               Transform(t0,t4))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["C"], UP, buff=0.05), g.vertices["H"][0].animate.set_color(PURPLE), g.vertices["H"][1].animate.set_color(BLACK),
+    #               g.edges[("H","F")].animate.set_color(PURPLE),
+    #               g.edges[("H","C")].animate.set_color(WHITE), g.vertices["C"][0].animate.set_color(WHITE), g.vertices["C"][1].animate.set_color(BLACK),
+    #               Transform(t0,t5))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["F"], UP, buff=0.05), g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
+    #               g.edges[("H","C")].animate.set_color(PURPLE),
+    #               g.edges[("F","C")].animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               Transform(t0,t6))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["M"], LEFT, buff=0.05), g.vertices["F"][0].animate.set_color(PURPLE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               g.edges[("F","C")].animate.set_color(PURPLE),
+    #               g.edges[("M","F")].animate.set_color(WHITE), g.vertices["M"][0].animate.set_color(WHITE), g.vertices["M"][1].animate.set_color(BLACK),
+    #               Transform(t0,t7))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["C"], UP, buff=0.05), g.vertices["M"][0].animate.set_color(PURPLE), g.vertices["M"][1].animate.set_color(BLACK),
+    #               g.edges[("M","F")].animate.set_color(PURPLE),
+    #               g.edges[("M","C")].animate.set_color(WHITE), g.vertices["C"][0].animate.set_color(WHITE), g.vertices["C"][1].animate.set_color(BLACK),
+    #               Transform(t0,t8))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["M"], LEFT, buff=0.05), g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
+    #               g.edges[("M","C")].animate.set_color(PURPLE),
+    #               g.edges[("M","C")].animate.set_color(WHITE), g.vertices["M"][0].animate.set_color(WHITE), g.vertices["M"][1].animate.set_color(BLACK),
+    #               Transform(t0,t9))
+    #     self.wait(0.5)
+    #     self.play(squirrel.animate.next_to(g.vertices["F"], UP, buff=0.05), g.vertices["M"][0].animate.set_color(PURPLE), g.vertices["M"][1].animate.set_color(BLACK),
+    #               g.edges[("M","C")].animate.set_color(PURPLE),
+    #               g.edges[("M","F")].animate.set_color(WHITE), g.vertices["F"][0].animate.set_color(WHITE), g.vertices["F"][1].animate.set_color(BLACK),
+    #               Transform(t0,t10))
+    #     self.wait(2)
         
