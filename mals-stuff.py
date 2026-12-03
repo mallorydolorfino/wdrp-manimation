@@ -350,7 +350,8 @@ We need to get a mic for Artemis
 We get pizza
 We can do there'''
 
-        snippet1 = '''{"I have": ["something", "nothing", "nothing", "soccer"], 
+        snippet1 = '''{"I have": ["something", "nothing",
+"nothing", "soccer"], 
 "have something": ["at"], 
 "something at": ["1:30."], 
 "at 1:30.": ["I"], 
@@ -365,13 +366,14 @@ We can do there'''
 "except how": ["relaxed"], 
 "how relaxed": ["i've"], 
 "relaxed i've": ["been."], 
-"i've been.": ["I"], 
+'''
+
+        snippet2 = '''"i've been.": ["I"], 
 "been. I": ["have"], 
 "have soccer": ["tonight"], 
-"soccer tonight": ["but"], 
-"tonight but": ["otherwise"],'''
-
-        snippet2 = '''"but otherwise": ["nothing."], 
+"soccer tonight": ["but"],
+"tonight but": ["otherwise"],
+"but otherwise": ["nothing."], 
 "otherwise nothing.": ["We"], 
 "nothing. We": ["have"], 
 "We have": ["nothing"], 
@@ -382,8 +384,9 @@ We can do there'''
 "need to": ["get"], 
 "to get": ["a"],
 "get a": ["mic"], 
-"a mic": ["for"], 
-"mic for": ["artemis."], 
+"a mic": ["for"],'''
+
+        snippet3 = '''"mic for": ["artemis."], 
 "for artemis.": ["We"], 
 "artemis. We": ["get"], 
 "We get": ["pizza."], 
@@ -413,17 +416,30 @@ We can do there'''
             language="typescript",
             background="rectangle",
             formatter_style="dracula",
-            line_numbers_from=21
+            line_numbers_from=17
         )
-        code_mobject2.move_to([3.5,0,0]).scale(0.85)
+        code_mobject2.move_to([3.7,-.2,0]).scale(0.85)
+
+        code_mobject3 = Code(
+            code_string=snippet3,
+            language="typescript",
+            background="rectangle",
+            formatter_style="dracula",
+            line_numbers_from=33
+        )
+        code_mobject3.scale(0.85).move_to([0,0,0])        
 
 
         self.play(Create(code_mobject0, run_time=2))
+        self.wait(2)
         self.play(FadeOut(code_mobject0))
         self.play(Create(code_mobject1, run_time=2))
         self.play(Create(code_mobject2, run_time=2))
         self.wait(2)
         self.play(FadeOut(code_mobject1), FadeOut(code_mobject2))
+        self.play(Create(code_mobject3, run_time=2))
+        self.wait(2)
+        self.play(FadeOut(code_mobject3))
         self.wait(0.5)
         print(Code.get_styles_list())
 
