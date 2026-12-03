@@ -2,23 +2,27 @@ from manim import *
 
 class markovvideo(Scene):
     def construct(self):
-        self.history()
-        self.wait(1)
-        self.clear()
-        self.wait(1)
-        self.stochastic_process()
-        self.wait(1)
-        self.clear()
-        self.wait(1)
-        self.threeexamples()   
-        self.wait(1)
-        self.clear()
-        self.wait(1)        
-        self.weather()    
-        self.wait(1)
-        self.clear()
-        self.wait(1)
-        self.textgen()
+        # self.history()
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        # self.stochastic_process()
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        # self.threeexamples()   
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)        
+        # self.weather()    
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        # self.textgen()
+        # self.wait(1)
+        # self.clear()
+        # self.wait(1)
+        self.disease()
         self.wait(4)
 
     def history(self):
@@ -122,6 +126,33 @@ class markovvideo(Scene):
         title = Text("Weather Prediction", font_size = 50, color=WHITE)
         title.to_edge(UP)
         self.play(Write(title))
+
+        sun = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\sundrawing.svg")
+        sun.set_color(ORANGE)
+        sun.set_height(5)
+
+        cloud = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\clouddrawing.svg")
+        cloud.set_color(WHITE)
+        cloud.set_width(5)
+
+        rain = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\raindrawing.svg")
+        rain.set_color(GRAY)
+        rain.set_width(5)
+
+
+        self.play(FadeIn(sun))
+        self.wait(0.5)
+        self.play(FadeOut(sun))
+        self.wait(0.5)
+        self.play(FadeIn(cloud))
+        self.wait(0.5)
+        self.play(FadeOut(cloud))
+        self.wait(0.5)
+        self.play(FadeIn(rain))
+        self.wait(0.5)
+        self.play(FadeOut(rain))
+        self.wait(0.5)
+
         vertices = ["S", "C", "R"]
         edges = [("S", "C"), ("C", "R"), ("R", "S")]
         g = Graph(vertices, edges, labels=True, layout="circular",
@@ -154,84 +185,84 @@ class markovvideo(Scene):
         t0 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["0","0","0"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t0.scale(0.6)
         t0.move_to([2.8, -2, 0])
 
         t1 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["0","0","1"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t1.scale(0.6)
         t1.move_to([2.8, -2, 0])
 
         t2 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["0","0","2"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t2.scale(0.6)
         t2.move_to([2.8, -2, 0])
 
         t3 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["0","1","2"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t3.scale(0.6)
         t3.move_to([2.8, -2, 0])     
 
         t4 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["0","1","3"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t4.scale(0.6)
         t4.move_to([2.8, -2, 0])    
 
         t5 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["0","1","4"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t5.scale(0.6)
         t5.move_to([2.8, -2, 0]) 
 
         t6 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["1","1","4"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t6.scale(0.6)
         t6.move_to([2.8, -2, 0])     
 
         t7 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["2","1","4"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t7.scale(0.6)
         t7.move_to([2.8, -2, 0])          
 
         t8 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["2","2","4"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t8.scale(0.6)
         t8.move_to([2.8, -2, 0])    
 
         t9 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["3","2","4"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t9.scale(0.6)
         t9.move_to([2.8, -2, 0])    
 
         t10 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["3","3","4"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t10.scale(0.6)
         t10.move_to([2.8, -2, 0])    
 
         t450 = MathTable(
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["169","162","119"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t450.scale(0.6)
         t450.move_to([2.8, -2, 0])    
 
@@ -239,7 +270,7 @@ class markovvideo(Scene):
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["169","162","119"],
             ["38","36","26"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD), Text("Percent visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD), Text("Percent occurred", weight=BOLD)])
         tfin.scale(0.5)
         tfin.move_to([2.8, 0, 0])    
 
@@ -247,7 +278,7 @@ class markovvideo(Scene):
             [[r"\text{S}", r"\text{C}", r"\text{R}"],
             ["1223","1160","867"],
             ["38","36","26"]],
-            row_labels=[Text("Weather type", weight=BOLD), Text("Times visited", weight=BOLD), Text("Percent visited", weight=BOLD)])
+            row_labels=[Text("Weather type", weight=BOLD), Text("Occurrences", weight=BOLD), Text("Percent occurred", weight=BOLD)])
         tfin2.scale(0.5)
         tfin2.move_to([2.8, 0, 0])    
 
@@ -357,6 +388,82 @@ class markovvideo(Scene):
         self.play(Write(Text("'Text me if you take off.'", font_size=50, color=PURPLE)))
         print(Code.get_styles_list())
 
+    def disease(self):
+        title = Text("Epidemiology (SIR Model)")
+        title.to_edge(UP)
+        self.play(Write(title))
+        squirrel = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\squirrel.svg")
+        squirrel.set_color(ORANGE)
+        squirrel.set_height(5)
+        self.play(FadeIn(squirrel))
+        self.wait(1.5)
+
+        sickeye = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\sickeye.svg")
+        sickeye.set_color(BLACK)
+        sickeye.set_height(0.3)
+        sickeye.move_to([-1.2,1.7,0])
+        self.play(FadeIn(sickeye))
+        self.wait(1.5)
+        self.play(FadeOut(sickeye))
+
+        vaccine = SVGMobject(r"C:\Users\dolor\wdrp-manimation\media\images\vaccine.svg")
+        vaccine.set_color(BLUE)
+        vaccine.set_height(1)
+        vaccine.move_to([-2.2,2,0])
+        vaccine.rotate(-PI/2)
+        self.play(FadeIn(vaccine))
+        self.wait(1.5)
+        self.play(FadeOut(squirrel), FadeOut(vaccine))
+
+        popsize = Tex(r"N = \text{population size}", font_size=50)
+        susceptiblenumber = Tex(r"S(t) = \text{ number of susceptible squirrels at time} t", font_size=50)
+        infectednumber = Tex(r"I(t) = \text{number of infected squirrels at time} t", font_size=50)
+        recoverednumber = Tex(r"R(t) = \text{number of recovered squirrels at time} t", font_size=50)
+
+        popsize.scale(1.2)
+        susceptiblenumber.scale(1.2) 
+        infectednumber.scale(1.2)
+        recoverednumber.scale(1.2) 
+
+        self.play(Write(popsize))        
+        self.wait(1.5)
+        self.play(FadeOut(popsize))
+        self.play(Write(susceptiblenumber))
+        self.wait(1.5)
+        self.play(FadeOut(susceptiblenumber))
+        self.play(Write(infectednumber))
+        self.wait(1.5)
+        self.play(FadeOut(infectednumber))
+        self.play(Write(recoverednumber))
+        self.wait(1.5)
+        self.play(FadeOut(recoverednumber))
+
+        grid = Axes(
+            x_range=[0, 20, 1],  
+            y_range=[0, 20, 1],
+            x_length=5,
+            y_length=5,
+            tips=False,
+            axis_config={"include_ticks": False},
+        )
+
+        grid.move_to([0,-0.4,0])
+
+        y_label = grid.get_y_axis_label("I", edge=LEFT, direction=LEFT, buff=0.4)
+        x_label = grid.get_x_axis_label("S")
+        grid_labels = VGroup(x_label, y_label)
+
+        lines = VGroup()
+        for n in np.arange(1, 20, 1):
+            lines += grid.get_horizontal_line(grid @ (20,n,0), line_func=Line)
+            lines += grid.get_vertical_line(grid @ (n,20,0), line_func=Line)
+
+        graph = grid.plot(lambda x: 15-x, color=PURPLE, x_range=[0,15], stroke_width=5)
+        hor_bound = grid.get_horizontal_line(grid @ (15,0,0), line_func=Line, color=PURPLE, stroke_width=5)
+        ver_bound = grid.get_vertical_line(grid @ (0,15,0), line_func=Line, color=PURPLE, stroke_width=5)
+
+        self.add(grid, grid_labels, lines)
+        self.play(FadeIn(graph), FadeIn(hor_bound), FadeIn(ver_bound))
 
 
 class mcgraph(Scene):
@@ -404,14 +511,14 @@ class mcgraph(Scene):
         t0 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["0","0","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t0.scale(0.5)
         t0.move_to([3.2, -1.1, 0])
 
         t1 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["0","0","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t1.scale(0.5)
         t0.move_to([3.2, -1.1, 0])
         
@@ -419,70 +526,70 @@ class mcgraph(Scene):
         t1 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["1","0","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t1.scale(0.5)
         t1.move_to([3.2, -1.1, 0])
 
         t2 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["1","1","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t2.scale(0.5)
         t2.move_to([3.2, -1.1, 0])
 
         t3 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["1","2","0","0"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t3.scale(0.5)
         t3.move_to([3.2, -1.1, 0])
 
         t4 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["1","2","0","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t4.scale(0.5)
         t4.move_to([3.2, -1.1, 0])
 
         t5 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["1","2","1","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t5.scale(0.5)
         t5.move_to([3.2, -1.1, 0])
 
         t6 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["1","3","1","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t6.scale(0.5)
         t6.move_to([3.2, -1.1, 0])
 
         t7 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["2","3","1","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t7.scale(0.5)
         t7.move_to([3.2, -1.1, 0])
 
         t8 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["2","3","2","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t8.scale(0.5)
         t8.move_to([3.2, -1.1, 0])
 
         t9 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["3","3","2","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t9.scale(0.5)
         t9.move_to([3.2, -1.1, 0])
 
         t10 = MathTable(
             [[r"\text{M}", r"\text{F}", r"\text{C}", r"\text{H}"],
             ["3","4","2","1"]],
-            row_labels=[Text("Type of tree", weight=BOLD), Text("Times visited", weight=BOLD)])
+            row_labels=[Text("Type of tree", weight=BOLD), Text("Occurrences", weight=BOLD)])
         t10.scale(0.5)
         t10.move_to([3.2, -1.1, 0])
 

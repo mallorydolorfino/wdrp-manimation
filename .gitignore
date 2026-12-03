@@ -5,7 +5,9 @@ build/
 dist/
 wheels/
 *.egg-info
-media/
+media/videos/
+media/Tex/
+media/texts/
 
 # Virtual environments
 .venv

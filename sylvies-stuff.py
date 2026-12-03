@@ -87,18 +87,7 @@ class DefaultTemplate(Scene):
         self.play(Write(g[4]))
         self.wait(wait_time)
         self.play(Write(g[5]))
-<<<<<<< HEAD
         self.wait(2)
-=======
-        self.wait(wait_time)
-        self.play(Write(g[6]))
-        self.wait(wait_time)
-        self.play(Write(g[7]))
-        self.wait(wait_time)
-        self.play(Write(g[8]))
-        self.wait(wait_time)
-        self.play(Write(g[9]))
->>>>>>> 9f77531 (arrow updates)
         
 
 
