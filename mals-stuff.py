@@ -3,29 +3,23 @@ from manim import *
 class markovvideo(Scene):
     def construct(self):
         self.history()
-        self.wait(1)
+        self.wait(4)
         self.clear()
-        self.wait(1)
         self.stochastic_process()
-        self.wait(1)
+        self.wait(4)
         self.clear()
-        self.wait(1)
         self.threeexamples()   
-        self.wait(1)
-        self.clear()
-        self.wait(1)        
+        self.wait(4)
+        self.clear()     
         self.weather()    
-        self.wait(1)
+        self.wait(4)
         self.clear()
-        self.wait(1)
         self.textgen()
-        self.wait(1)
+        self.wait(4)
         self.clear()
-        self.wait(1)
         self.disease()
-        self.wait(1)
+        self.wait(4)
         self.clear()
-        self.wait(1)
         self.outro()
         self.wait(4)
 
@@ -43,7 +37,7 @@ class markovvideo(Scene):
         group = VGroup(markov, thoughtbubble)
         self.play(Write(markov, run_time=4))
         self.play(FadeIn(thoughtbubble))
-        self.wait(2)
+        self.wait(32)
         t0 = MathTable([["7788","12212","1365","5788"]],
             col_labels=[Text("V", weight=BOLD), Text("C", weight=BOLD),
                 Text("VV"), Text("CC")])
@@ -56,8 +50,9 @@ class markovvideo(Scene):
         t1.shift(RIGHT*3)    
         self.play(group.animate.shift(LEFT*4))
         self.add(t0)
+        self.wait(3.9)
         self.play(Transform(t0,t1))
-        self.wait(2)
+        self.wait(55)
 
     def definitions(self):
         font_size = 25
@@ -106,21 +101,19 @@ class markovvideo(Scene):
 
     def stochastic_process(self):
         font_size = 25
-        wait_time = 0.1
         title = VGroup(
             Text("A Markov Chain is a stochastic process", font_size=2*font_size),
             Text("where the next state depends only the", font_size=2*font_size),
             Text("current state", font_size=2*font_size)).arrange(DOWN, center=True) 
+        transprob = Tex(r'$P(X_{t+1} = j | X_t = i)$', font_size=2*font_size)
         self.play(Write(title.move_to([0,0,0])))
         self.play(title.animate.to_edge(UP))
-        self.wait(wait_time)
-        self.play(Write(Tex(r'$P(X_{t+1} = j | X_t = i)$', font_size=2*font_size).move_to([0, -0.3, 0])))
-        transprob = VGroup(
-            Text("This probability is called the", font_size=1.75*font_size),
-            Text("transition probability from state i to state j", font_size=1.75*font_size, 
-                 t2c={"transition probability": PURPLE, "from state i to state j": WHITE})
-        ).arrange(DOWN, center=True)
-        transprob.move_to([0,-2,0])
+        self.wait(1)
+        self.play(Write(transprob.move_to([0, -0.3, 0])))
+        self.wait(38)
+        self.play(FadeToColor(transprob, PURPLE))
+        self.play(FadeToColor(transprob, WHITE))
+        self.wait(12)
         # self.play(Write(transprob))
 
     def threeexamples(self):
@@ -149,19 +142,19 @@ class markovvideo(Scene):
         rain.set_color(GRAY)
         rain.set_width(5)
 
-
+        self.wait(1)
         self.play(FadeIn(sun))
-        self.wait(0.5)
+        self.wait(1.5)
         self.play(FadeOut(sun))
-        self.wait(0.5)
+        self.wait(1.5)
         self.play(FadeIn(cloud))
-        self.wait(0.5)
+        self.wait(1.5)
         self.play(FadeOut(cloud))
-        self.wait(0.5)
+        self.wait(0.3)
         self.play(FadeIn(rain))
-        self.wait(0.5)
+        self.wait(1.5)
         self.play(FadeOut(rain))
-        self.wait(0.5)
+        self.wait(1)
 
         vertices = ["S", "C", "R"]
         edges = [("S", "C"), ("C", "R"), ("R", "S")]
@@ -185,10 +178,12 @@ class markovvideo(Scene):
         graphgroup = VGroup(
             g, sarc, carc, rarc
         )
+        self.wait(0.8)
         self.play(Create(g), Create(sarc), Create(carc), Create(rarc))
+        self.wait(5.3) 
         self.play(graphgroup.animate.move_to([-3,0,0]))
         matrix = MathTex(r"\bordermatrix{\text{ } & S & C & R \cr S & 0.6 & 0.3 & 0.1  \cr C & 0.2 & 0.4 & 0.4 \cr R & 0.3 & 0.4 & 0.3}")
-        matrix.move_to([3,0,0])    
+        matrix.move_to([3,0,0])   
         self.play(Create(matrix))
         self.wait(2)
 
@@ -329,12 +324,14 @@ class markovvideo(Scene):
         self.play(g.vertices["S"][0].animate.set_color(PURPLE), g.vertices["S"][1].animate.set_color(BLACK),
                   g.edges[("S","C")].animate.set_color(RED), g.vertices["C"][0].animate.set_color(RED), g.vertices["C"][1].animate.set_color(BLACK),
                   Transform(t0,t10))
-        self.wait(0.5) 
+        self.wait(4) 
         self.play(g.vertices["C"][0].animate.set_color(PURPLE), g.vertices["C"][1].animate.set_color(BLACK),
                   g.edges[("S","C")].animate.set_color(PURPLE), Transform(t0, t450))
-        self.wait(0.5)     
+        self.wait(1)    
         self.play(FadeOut(matrix), t0.animate.move_to([2.8,0,0]), FadeTransform(t0, tfin))
+        self.wait(13) 
         self.play(Transform(tfin,tfin2))
+        self.wait(33)
 
     def textgen(self):
         title = Text("Text Generation", font_size = 50, color=WHITE)
@@ -409,7 +406,7 @@ We can do there'''
             background="rectangle",
             formatter_style="dracula",
         )
-        code_mobject1.move_to([-3,0,0]).scale(0.85)
+        code_mobject1.move_to([-3,-0.5,0]).scale(0.85)
 
         code_mobject2 = Code(
             code_string=snippet2,
@@ -418,7 +415,7 @@ We can do there'''
             formatter_style="dracula",
             line_numbers_from=17
         )
-        code_mobject2.move_to([3.7,-.2,0]).scale(0.85)
+        code_mobject2.move_to([3.7,-.7,0]).scale(0.85)
 
         code_mobject3 = Code(
             code_string=snippet3,
@@ -429,25 +426,24 @@ We can do there'''
         )
         code_mobject3.scale(0.85).move_to([0,0,0])        
 
-
-        self.play(Create(code_mobject0, run_time=2))
         self.wait(2)
+        self.play(Create(code_mobject0, run_time=2))
+        self.wait(13)
         self.play(FadeOut(code_mobject0))
         self.play(Create(code_mobject1, run_time=2))
         self.play(Create(code_mobject2, run_time=2))
-        self.wait(2)
+        self.wait(80)
         self.play(FadeOut(code_mobject1), FadeOut(code_mobject2))
-        self.play(Create(code_mobject3, run_time=2))
-        self.wait(2)
-        self.play(FadeOut(code_mobject3))
-        self.wait(0.5)
-        print(Code.get_styles_list())
+        # self.play(Create(code_mobject3, run_time=2))
+        # self.wait(1)
+        # self.play(FadeOut(code_mobject3))
+        # self.wait(0.5)
 
-        text1 = Text("'We have nothing at night'", font_size=35, color=PURPLE).move_to([-4,1.4,0]).rotate(PI/9)
-        text2 = Text("'I have nothing in common'", font_size=35, color=PURPLE).move_to([4,1.2,0]).rotate(-PI/9)
-        text3 = Text("'We have nothing to report except how relaxed I've been'", font_size=35, color=PURPLE).move_to([0,-0.3,0])
-        text4 = Text("'We get pizza'", font_size=35, color=PURPLE).move_to([-3.7,-2,0]).rotate(-PI/11)
-        text5 = Text("'We can do there'", font_size=35, color=PURPLE).move_to([4,-1.8,0]).rotate(PI/11)
+        text1 = Text("'We have nothing at night'", font_size=35, color=PURPLE).move_to([-4,1,0]).rotate(PI/9)
+        text2 = Text("'I have nothing in common'", font_size=35, color=PURPLE).move_to([4,0.8,0]).rotate(-PI/9)
+        text3 = Text("'We have nothing to report except how relaxed I've been'", font_size=35, color=PURPLE).move_to([0,-0.7,0])
+        text4 = Text("'We get pizza'", font_size=35, color=PURPLE).move_to([-3.7,-2.4,0]).rotate(-PI/11)
+        text5 = Text("'We can do there'", font_size=35, color=PURPLE).move_to([4,-2.2,0]).rotate(PI/11)
 
         self.add(text1)
         self.add(text2)
@@ -456,6 +452,7 @@ We can do there'''
         self.add(text5)
         self.wait(1)
         self.play(FadeToColor(text1, RED), FadeToColor(text2, RED), FadeToColor(text3, RED))
+        self.wait(10.5)
 
     def disease(self):
         title = Text("Epidemiology (SIR Model)")
@@ -465,14 +462,14 @@ We can do there'''
         squirrel.set_color(ORANGE)
         squirrel.set_height(5)
         self.play(FadeIn(squirrel))
-        self.wait(1.5)
+        self.wait(6.5)
 
         sickeye = SVGMobject(r"./media/images/sickeye.svg")
         sickeye.set_color(BLACK)
         sickeye.set_height(0.3)
         sickeye.move_to([-1.2,1.7,0])
         self.play(FadeIn(sickeye))
-        self.wait(1.5)
+        self.wait(2.8)
         self.play(FadeOut(sickeye))
 
         vaccine = SVGMobject(r"./media/images/vaccine.svg")
@@ -481,7 +478,7 @@ We can do there'''
         vaccine.move_to([-2.2,2,0])
         vaccine.rotate(-PI/2)
         self.play(FadeIn(vaccine))
-        self.wait(1.5)
+        self.wait(4)
         self.play(FadeOut(squirrel), FadeOut(vaccine))
 
         popsize = MathTex(r"N = \text{population size}", font_size=50)
@@ -498,17 +495,18 @@ We can do there'''
         box.move_to([-5,-0.2,0])
 
         self.play(Write(popsize))        
-        self.wait(1.5)
+        self.wait(1.8)
         self.play(FadeIn(box), popsize.animate.scale(0.5).move_to([-5,1.3,0]))
+        self.wait(1)
         self.play(Write(susceptiblenumber))
-        self.wait(1.5)
+        self.wait(2)
         self.play(susceptiblenumber.animate.scale(0.5).move_to([-5.04,0.3,0]))
         self.play(Write(infectednumber))
-        self.wait(1.5)
+        self.wait(3.5)
         self.play(infectednumber.animate.scale(0.5).move_to([-5.25,-0.7,0]))
         self.play(Write(recoverednumber))
-        self.wait(1.5)
         self.play(recoverednumber.animate.scale(0.5).move_to([-5.102,-1.7,0]))
+        self.wait(25)
 
         grid = Axes(
             x_range=[0, 20, 1],  
@@ -542,17 +540,18 @@ We can do there'''
         dot3 = Dot(point=grid @ (2, 10, 0), color=RED)
         dot4 = Dot(point=grid @ (15, 0, 0), color=RED)
 
+        self.wait(9)
         self.play(FadeIn(dot1))
-        self.wait(1)
+        self.wait(2.7)
         self.play(FadeOut(dot1))
         self.play(FadeIn(dot2))
-        self.wait(1)
+        self.wait(2.7)
         self.play(FadeOut(dot2))
         self.play(FadeIn(dot3))
-        self.wait(1)
+        self.wait(2.7)
         self.play(FadeOut(dot3))
         self.play(FadeIn(dot4))
-        self.wait(1)
+        self.wait(19)
         self.play(FadeOut(dot4))
         self.play(FadeOut(graph), FadeOut(hor_bound), FadeOut(ver_bound), FadeOut(lines), FadeOut(grid_labels), FadeOut(grid.x_axis), FadeOut(grid.y_axis))
 
@@ -576,12 +575,13 @@ We can do there'''
         self.play(FadeIn(transprob4))
         self.wait(1)
         self.play(FadeIn(transprob5))
+        self.wait(36.5)
         self.play(FadeOut(transprob1), FadeOut(transprob2), FadeOut(transprob3),
             FadeOut(transprob4), FadeOut(transprob5))
 
         longterm = MathTex(r"t \to \infty")
         behavior1 = MathTex(r"S_t \to N")
-        behavior2 = MathTex(r"R_t \to 0")
+        behavior2 = MathTex(r"I_t \to 0")
 
         longterm.move_to([1.6,0.8,0])
         behavior1.next_to(longterm, DOWN, MED_LARGE_BUFF)
@@ -589,6 +589,7 @@ We can do there'''
 
         self.play(FadeIn(longterm))
         self.play(FadeIn(behavior1), FadeIn(behavior2))
+        self.wait(50.5)
 
     def outro(self):
         title = Text("Sources", font_size = 50, color=WHITE)
@@ -602,6 +603,7 @@ We can do there'''
         blist.move_to([-1.3,-0.2,0])
         blist.scale(2)
         self.play(Write(blist))
+        self.wait(7)
 
 
 
